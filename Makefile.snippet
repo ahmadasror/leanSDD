@@ -1,0 +1,21 @@
+# --- Lean SDD ---  (paste into your project Makefile; assumes scripts at scripts/leansdd/)
+PY ?= python3
+LEANSDD := scripts/leansdd
+
+spec-validate: ## Hard gate: validate every FR contract block against the schema
+	$(PY) $(LEANSDD)/validate_fr_contracts.py
+
+spec-drift: ## Advisory: FR endpoints/tables exist in code (exit 0)
+	$(PY) $(LEANSDD)/spec_drift.py
+
+docs-status: ## List FRs by partition
+	@for m in docs/fr/*/; do for p in active done todo; do \
+		ls $$m$$p/*.md >/dev/null 2>&1 && { echo "[$$m$$p]"; ls $$m$$p/*.md | sed 's#.*/#  #'; }; \
+	done; done
+
+docs-check: ## One-shot: schema + coherence (gates) + advisory drift
+	@bash -c 'rc=0; \
+		echo "== schema =="          ; $(PY) $(LEANSDD)/validate_fr_contracts.py || rc=1; echo; \
+		echo "== coherence =="       ; $(PY) $(LEANSDD)/docs_check.py            || rc=1; echo; \
+		echo "== drift (advisory) ==" ; $(PY) $(LEANSDD)/spec_drift.py; \
+		echo; [ $$rc = 0 ] && echo "docs-check: PASS" || echo "docs-check: FAIL"; exit $$rc'

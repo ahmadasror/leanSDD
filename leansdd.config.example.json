@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to <project-root>/leansdd.config.json. Omit any key to use the default. Paths are relative to the project root.",
+
+  "fr_root": "docs/fr",
+  "schema": "docs/fr/_contract-schema.json",
+  "adr_dir": "docs/architecture/adr",
+  "docs_readme": "docs/README.md",
+
+  "modules": null,
+
+  "routes_files": ["internal/router/routes.go"],
+  "migrations_glob": "internal/database/migrations/*.up.sql",
+  "engine_var": "r"
+}

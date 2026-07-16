@@ -1,0 +1,5 @@
+{
+  "_comment": "Coverage floors for the ratchet (scripts/leansdd/coverage_gate.py). 'packages' = LOAD-BEARING floors (domain/service + auth layers): STRICT, no epsilon, may only go up — bless a gain with `make cover-update`. 'advisory' = HOLLOW floors (thin tool wiring, DB-only) reported for visibility but NOT gated, so the ratchet's teeth stay on the logic layer. Baselines = state when blessed; the gate catches NEW regressions. Measured with `go test -short` so it runs DB-free inside `make check`. Empty scaffold — run `make cover-update` after writing your first tests to populate it, then move packages between tiers by hand as needed.",
+  "packages": {},
+  "advisory": {}
+}

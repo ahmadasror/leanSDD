@@ -19,3 +19,19 @@ docs-check: ## One-shot: schema + coherence (gates) + advisory drift
 		echo "== coherence =="       ; $(PY) $(LEANSDD)/docs_check.py            || rc=1; echo; \
 		echo "== drift (advisory) ==" ; $(PY) $(LEANSDD)/spec_drift.py; \
 		echo; [ $$rc = 0 ] && echo "docs-check: PASS" || echo "docs-check: FAIL"; exit $$rc'
+
+cover-check: ## Gate: coverage ratchet — tracked packages may only go up (see coverage.baseline.json)
+	$(PY) $(LEANSDD)/coverage_gate.py
+
+cover-update: ## Bless current coverage numbers as the new floors
+	$(PY) $(LEANSDD)/coverage_gate.py --update
+
+fr-coverage: ## FR <-> test matrix: which FR has declared tests + pass/fail (STRICT=1 to enforce)
+	$(PY) $(LEANSDD)/fr_coverage.py $(if $(STRICT),--strict,)
+
+check: ## Full quality gate: docs-check (schema+coherence+drift) + coverage ratchet + FR<->test traceability
+	@bash -c 'rc=0; \
+		echo "== docs-check ==" ; $(MAKE) --no-print-directory docs-check   || rc=1; echo; \
+		echo "== cover-check ==" ; $(MAKE) --no-print-directory cover-check  || rc=1; echo; \
+		echo "== fr-coverage (advisory; STRICT=1 to enforce) ==" ; $(MAKE) --no-print-directory fr-coverage; \
+		echo; [ $$rc = 0 ] && echo "check: PASS" || echo "check: FAIL"; exit $$rc'

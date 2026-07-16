@@ -81,4 +81,8 @@ db:
 cross_links:
   adr_refs: []
   sisters: []
+
+# Optional — Go test function names covering this FR (tracked by fr_coverage.py):
+tests:
+  - Test...
 ```

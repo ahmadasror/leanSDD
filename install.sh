@@ -19,10 +19,11 @@ cp_safe() { # cp_safe <src> <dest>
 echo "Installing Lean-SDD into: $DEST"
 mkdir -p "$DEST/scripts/leansdd" "$DEST/docs/fr" "$DEST/docs/architecture/adr" "$DEST/docs/templates"
 
-for f in leansdd_common validate_fr_contracts docs_check spec_drift; do
+for f in leansdd_common validate_fr_contracts docs_check spec_drift coverage_gate fr_coverage; do
   cp_safe "$SRC/scripts/$f.py" "$DEST/scripts/leansdd/$f.py"
 done
 cp_safe "$SRC/scripts/requirements.txt" "$DEST/scripts/leansdd/requirements.txt"
+cp_safe "$SRC/scripts/coverage.baseline.json" "$DEST/scripts/leansdd/coverage.baseline.json"
 cp_safe "$SRC/schema/fr-contract-schema.json" "$DEST/docs/fr/_contract-schema.json"
 cp_safe "$SRC/templates/fr.md"  "$DEST/docs/templates/fr.md"
 cp_safe "$SRC/templates/adr.md" "$DEST/docs/templates/adr.md"

@@ -10,5 +10,7 @@
 
   "routes_files": ["internal/router/routes.go"],
   "migrations_glob": "internal/database/migrations/*.up.sql",
-  "engine_var": "r"
+  "engine_var": "r",
+
+  "coverage_baseline": "scripts/leansdd/coverage.baseline.json"
 }

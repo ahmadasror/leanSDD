@@ -17,6 +17,11 @@
       "items": { "type": "string", "pattern": "^FR-[A-Z0-9]+-[0-9]+$" },
       "description": "FR ids this file specifies, e.g. FR-AUTH-001"
     },
+    "tests": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Declared Go test function names that exercise this FR. Checked by fr_coverage.py against `go test -json` results (PASS/FAIL/MISSING); an FR with no tests[] is reported as NO TEST (advisory)."
+    },
     "endpoints": {
       "type": "array",
       "items": {

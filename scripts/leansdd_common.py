@@ -20,6 +20,8 @@ DEFAULTS = {
     "routes_files": ["internal/router/routes.go"],
     "migrations_glob": "internal/database/migrations/*.up.sql",
     "engine_var": "r",  # the *gin.Engine variable name in the routes file
+    # Coverage ratchet (scripts/leansdd/coverage_gate.py) baseline location:
+    "coverage_baseline": "scripts/leansdd/coverage.baseline.json",
 }
 
 # Matches a `## Contract (machine-readable)` heading (optionally numbered),
